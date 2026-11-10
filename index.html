@@ -29,17 +29,47 @@
         <div class="flex justify-center gap-5 ">
             <!-- ==> Active: bg-linear-to-r from-15%-black to-primary -->
             <div class="text-sm bg-gray-950 w-fit px-4 py-7 rounded h-screen overflow-y-scroll scrollbar-thumb-primary scrollbar-thin">
-                <select class="w-92.5 mb-3 p-1.5 rounded bg-black text-white outline-none" id="categories">
-                    <option value="">Filter by categories</option>
-                    <option value="DOCUMENTARY">DOCUMENTARY</option>
-                    <option value="RELIGION">RELIGION</option>
-                    <option value="NEWS">NEWS</option>
-                    <option value="CULTURE">CULTURE</option>
-                    <option value="KIDS">KIDS</option>
-                    <option value="ENTERTAINMENT">ENTERTAINMENT</option>
-                    <option value="CINEMA">CINEMA</option>
-                    <option value="SPORT">SPORT</option>
+                
+                <!-- <input id="search-country" class="border-2 border-secondary w-fit rounded px-2 py-0.5 my-3.5" > -->
+                <!-- ======================= -->
+                
+                <select id="countries" class="mb-3 p-1.5 rounded bg-black text-white outline-none ">
+                    <option value="">All countries</option>
+                    <option value="">🇲🇦 Morocco</option>
+                    
                 </select>
+                <select name="category" id="categories" class="w-fit mb-3 p-1.5 rounded bg-black text-white outline-none">
+                    <option value="">All categories</option>
+                    <option value="animation">Animation</option>
+                    <option value="auto">Auto</option>
+                    <option value="business">Business</option>
+                    <option value="classic">Classic</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="cooking">Cooking</option>
+                    <option value="culture">Culture</option>
+                    <option value="documentary">Documentary</option>
+                    <option value="education">Education</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="family">Family</option>
+                    <option value="general">General</option>
+                    <option value="kids">Kids</option>
+                    <option value="legislative">Legislative</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="movies">Movies</option>
+                    <option value="music">Music</option>
+                    <option value="news">News</option>
+                    <option value="outdoor">Outdoor</option>
+                    <option value="public">Public</option>
+                    <option value="relax">Relax</option>
+                    <option value="religious">Religious</option>
+                    <option value="science">Science</option>
+                    <option value="series">Series</option>
+                    <option value="shop">Shop</option>
+                    <option value="sports">Sports</option>
+                    <option value="travel">Travel</option>
+                    <option value="weather">Weather</option>
+                </select>
+                <!-- ======================= -->
                 <table class="w-92.5 border border-gray-900" >
                     <tbody id="channels">
                         <tr class="border-b border-gray-900 px-1 chan-hover">

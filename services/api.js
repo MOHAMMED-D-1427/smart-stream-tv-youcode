@@ -15,6 +15,22 @@ async function getChannels(){
     }
 }
 
-export {getChannels};
+async function getCountries(){
+    try{
+        const res = await fetch("https://iptv-org.github.io/api/countries.json")
+        if(!res) throw new Error("Error!")
+        const data = await res.json()
+        // console.log(data)
+        return data
+    }catch(err){
+        console.log(err.message)
+    }
+}
+
+export {getChannels, getCountries};
 
 
+// ==> https://iptv-org.github.io/api/streams.json
+
+// ==> https://iptv-org.github.io/api/channels.json
+// ==> https://iptv-org.github.io/api/countries.json

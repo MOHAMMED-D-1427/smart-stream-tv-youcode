@@ -1,7 +1,9 @@
+import { getCountries } from "../services/api.js";
 
 const channels = JSON.parse(localStorage.getItem("channels"));
 
 const chansContainer = document.querySelector("#channels");
+const countriesContainer = document.querySelector("#countries");
 
 
 function showChannels(data){
@@ -18,6 +20,16 @@ function showChannels(data){
     }
 }
 
+
+async function showCountries(){
+    const data = await getCountries();
+    data.forEach(c => {
+        countriesContainer.innerHTML += `
+        <option value="${c.code}">${c.flag} ${c.name}</option>
+        `
+    })
+    console.log(data) 
+}
 // Category	Channels
 // SPORT	21
 // CINEMA	17
@@ -29,4 +41,4 @@ function showChannels(data){
 // CULTURE	5
 // RELIGION	1
 
-export {showChannels}
+export {showChannels, showCountries}
