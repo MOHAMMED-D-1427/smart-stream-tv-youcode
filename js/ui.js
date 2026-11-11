@@ -1,4 +1,4 @@
-import { getCountries } from "../services/api.js";
+import { getChannels2, getCountries } from "../services/api.js";
 
 const channels = JSON.parse(localStorage.getItem("channels"));
 
@@ -19,6 +19,21 @@ function showChannels(data){
         chansContainer.innerHTML = "<tr class='h-10 flex justify-center items-center'><td>No channel found</td></tr>" 
     }
 }
+async function showChannels2(){
+    const data = await getChannels2()
+    console.log(data)
+    chansContainer.innerHTML = ""
+    data.forEach(ch =>{
+        chansContainer.innerHTML += `
+        <tr class="border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
+            <td>&nbsp; ${ch.name}</td><td><img src="" alt="Channel Logo" class="w-12.75"></td><td>${ch.categories[0]}</td>
+        </tr>
+        `
+    })
+    if(!data.length){
+        chansContainer.innerHTML = "<tr class='h-10 flex justify-center items-center'><td>No channel found</td></tr>" 
+    }
+}
 
 
 async function showCountries(){
@@ -28,7 +43,7 @@ async function showCountries(){
         <option value="${c.code}">${c.flag} ${c.name}</option>
         `
     })
-    console.log(data) 
+    // console.log(data) 
 }
 // Category	Channels
 // SPORT	21
@@ -41,4 +56,4 @@ async function showCountries(){
 // CULTURE	5
 // RELIGION	1
 
-export {showChannels, showCountries}
+export {showChannels, showChannels2, showCountries}
