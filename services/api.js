@@ -1,18 +1,18 @@
 
 async function getChannels(){
-    try{
-        const res = await fetch("../data/channels.json");
-        if(!res) throw new Error("Error!!!");
-        const data = await res.json()
-        // console.log(data)
-        let channels = JSON.parse(localStorage.getItem("channels"));
-        if(!channels){
-            localStorage.setItem("channels", JSON.stringify(data));
-            // console.log("Data stored");
-        }
-    }catch(err){
-        console.log("Fetch Error: ", err.message)
-    }
+    // try{
+    //     const res = await fetch("../data/channels.json");
+    //     if(!res) throw new Error("Error!!!");
+    //     const data = await res.json()
+    //     // console.log(data)
+    //     let channels = JSON.parse(localStorage.getItem("channels"));
+    //     if(!channels){
+    //         localStorage.setItem("channels", JSON.stringify(data));
+    //         // console.log("Data stored");
+    //     }
+    // }catch(err){
+    //     console.log("Fetch Error: ", err.message)
+    // }
 }
 
 async function getCountries(){
@@ -27,18 +27,17 @@ async function getCountries(){
     }
 }
 
-async function getChannels2(){
+async function getChannels2(){ // 7654 channels!
      try{
-        const res = await fetch("https://iptv-org.github.io/api/channels.json");
+        const res = await fetch("../data/channels.json");
+        // const res = await fetch("https://mohammed-d-1427.github.io/api-channels/channels.json");
+        
         if(!res) throw new Error("Error!!!");
-        const data = await res.json()
-        console.log(data)
-        // let channels = JSON.parse(localStorage.getItem("channels"));
-        // if(!channels){
-        //     localStorage.setItem("channels", JSON.stringify(data));
-        //     // console.log("Data stored");
-        // }
-        // return data
+        const channels = await res.json();
+      
+        // ============================
+        console.log(channels)
+    
     }catch(err){
         console.log("Fetch Error: ", err.message)
     }
