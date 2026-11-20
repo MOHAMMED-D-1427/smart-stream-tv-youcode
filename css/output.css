@@ -220,9 +220,6 @@
   .h-40 {
     height: calc(var(--spacing) * 40);
   }
-  .h-\[55px\] {
-    height: 55px;
-  }
   .h-fit {
     height: fit-content;
   }
@@ -249,12 +246,6 @@
   }
   .w-80 {
     width: calc(var(--spacing) * 80);
-  }
-  .w-92 {
-    width: calc(var(--spacing) * 92);
-  }
-  .w-92\.5 {
-    width: calc(var(--spacing) * 92.5);
   }
   .w-112 {
     width: calc(var(--spacing) * 112);
@@ -349,6 +340,9 @@
   .to-primary {
     --tw-gradient-to: var(--color-primary);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .object-contain {
+    object-fit: contain;
   }
   .p-1 {
     padding: var(--spacing);

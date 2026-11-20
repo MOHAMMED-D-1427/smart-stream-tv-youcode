@@ -20,9 +20,12 @@ async function showChannels(){
    
     chansContainer.innerHTML = "";
     chansContainer.innerHTML = data.map(ch =>
+        //     height: 55px;
+    // object-fit: contain;
+
         `
         <tr class="border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
-            <td class="h-13.75"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png' " loading="lazy" alt="Channel Logo" class="w-12.75"></td><td class="pl-4 font-bold">${ch.name}</td>
+            <td class="h-13.75"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png' " loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/></td><td class="pl-4 font-bold">${ch.name}</td>
         </tr>
         `
     ).join("");
@@ -32,21 +35,6 @@ async function showChannels(){
     }
 }
 
-async function showChannels2(){
-    // const data = await getChannels2();
-    // console.log(data);
-    // chansContainer.innerHTML = ""
-    // data.forEach(ch =>{
-    //     chansContainer.innerHTML += `
-    //     <tr class="border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
-    //         <td>&nbsp; ${ch.name}</td><td><img src="" alt="Channel Logo" class="w-12.75"></td><td>${ch.categories[0]}</td>
-    //     </tr>
-    //     `
-    // })
-    // if(!data.length){
-    //     chansContainer.innerHTML = "<tr class='h-10 flex justify-center items-center'><td>No channel found</td></tr>" 
-    // }
-}
 
 
 async function showCountries(){
@@ -58,15 +46,6 @@ async function showCountries(){
     })
     // console.log(data) 
 }
-// Category	Channels
-// SPORT	21
-// CINEMA	17
-// INFO	14
-// DIVERTISSEMENT	13
-// DOCUMENTAIRE	11
-// ENFANTS	9
-// SERIES	9
-// CULTURE	5
-// RELIGION	1
 
-export {showChannels, showChannels2, showCountries}
+
+export {showChannels, showCountries}
