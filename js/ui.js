@@ -20,8 +20,6 @@ async function showChannels(filtered = null){
    
     chansContainer.innerHTML = "";
     chansContainer.innerHTML = data.map(ch =>
-        //     height: 55px;
-    // object-fit: contain;
 
         `
         <tr class="border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
