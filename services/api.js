@@ -12,7 +12,11 @@ async function getCountries(){
     }
 }
 
+let channels = null
+
 async function getChannels2(){ // 7654 channels!
+    if(channels != null) return channels
+
      try{
         const res = await fetch("../data/channels.json");
         // const res = await fetch("https://mohammed-d-1427.github.io/api-channels/channels.json");
@@ -21,7 +25,7 @@ async function getChannels2(){ // 7654 channels!
         const channels = await res.json();
       
         // ============================
-        console.log(channels)
+        // console.log(channels)
         return channels.slice(400, 700)
     
     }catch(err){

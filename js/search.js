@@ -1,20 +1,22 @@
+import { getChannels2 } from "../services/api.js";
 import { showChannels } from "./ui.js";
 
-const channels = JSON.parse(localStorage.getItem("channels"));
+// const channels = JSON.parse(localStorage.getItem("channels"));
 
 const search = document.querySelector("#search");
 
-let filtered = channels;
 
-export function searchChannels(){
-        // console.log(filtered)
+let filtered = null;
+export async function searchChannels(){
+    // console.log(filtered)
+    const channels = await getChannels2()
 
     search.addEventListener("input", (e)=>{
         // console.log(e.target.value.toUpperCase())
         filtered = channels.filter(ch =>
-            (ch.name+ch.channelNumber).toUpperCase().includes(e.target.value.toUpperCase())
+            ch.name.toUpperCase().includes(e.target.value.toUpperCase())
         )
-        showChannels(filtered)
+        showChannels(filtered);
     })
 }
 

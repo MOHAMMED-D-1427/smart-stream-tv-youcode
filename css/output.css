@@ -238,6 +238,9 @@
   .w-12\.75 {
     width: calc(var(--spacing) * 12.75);
   }
+  .w-13 {
+    width: calc(var(--spacing) * 13);
+  }
   .w-37 {
     width: calc(var(--spacing) * 37);
   }
@@ -252,6 +255,9 @@
   }
   .w-112\.5 {
     width: calc(var(--spacing) * 112.5);
+  }
+  .w-\[52px\] {
+    width: 52px;
   }
   .w-fit {
     width: fit-content;
