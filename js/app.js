@@ -3,15 +3,14 @@ import { filterChannels } from "./filter.js";
 import { searchChannels } from "./search.js";
 import { showChannels, showChannels2, showCountries } from "./ui.js";
 
-const channels = JSON.parse(localStorage.getItem("channels"));
 
 
 
-getChannels()
+// getChannels()
 getChannels2()
 
 showCountries()
-// showChannels(channels)
+showChannels()
 showChannels2()
 
 searchChannels()
