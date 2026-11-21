@@ -45,5 +45,17 @@ async function showCountries(){
     // console.log(data) 
 }
 
+const toggle = document.querySelector("#menu-toggle")
+const sideMenu = document.querySelector("#side-menu")
+function showHideSideMenu(){
+    toggle.addEventListener("click", (e)=>{
+        toggle.firstElementChild.classList.toggle("fa-angles-left")
+        toggle.firstElementChild.classList.toggle("fa-angles-right")
+        sideMenu.classList.toggle("left-0")
+        sideMenu.classList.toggle("-left-116")
+        
+    })
+}
 
-export {showChannels, showCountries}
+
+export {showChannels, showCountries, showHideSideMenu}

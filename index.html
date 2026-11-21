@@ -22,21 +22,24 @@
 
     <main class="my-10">
         
-        <!-- ==================== Channels & TV Player -->
-        <div class="flex justify-center gap-5 ">
+        <!-- ==================== Side Menu -->
+        <div id="side-menu" class="fixed -left-116 top-25 flex transition-all">
             <!-- ==> Active: bg-linear-to-r from-15%-black to-primary -->
-            <div id="side-menu" class="text-sm bg-gray-950 box-shadow w-112.5 m-3 border-2 border-primary px-4 pb-7 fixed left-0 top-25 rounded h-screen overflow-y-scroll scrollbar-thumb-primary scrollbar-thin transition-all">
+            <div  class="text-sm h-[82vh] bg-gray-950 box-shadow w-112.5 m-3 mr-1 border-2 border-primary pl-2 pb-7 rounded overflow-y-scroll scrollbar-thumb-primary scrollbar-thin">
                 
                 <!-- <input id="search-country" class="border-2 border-secondary w-fit rounded px-2 py-0.5 my-3.5" > -->
-                <!-- ======================= -->
-                <div class="feltring flex flex-col">
 
-                    <select id="countries" class="mb-3 p-1.5 rounded bg-black text-white outline-none ">
+             <div class="s-f-container sticky top-0.5 z-10 p-2.5 rounded  bg-[#0a002f]  border-2 border-primary mb-1.5">
+
+                 <!-- ======================= -->
+                 <div class="feltring flex flex-col">
+
+                     <select id="countries" class="mb-3 p-1.5 rounded bg-black text-white outline-none ">
                         <option value="">All countries</option>
                         <option value="">🇲🇦 Morocco</option>
                         
                     </select>
-                        <!-- ==================== Search & Categories -->
+                    <!-- ==================== Search & Categories -->
                     <div class="flex gap-2.5">
                         <select name="category" id="categories" class="w-fit mb-3 p-1.5 rounded bg-black text-white outline-none">
                             <option value="all">All categories</option>
@@ -68,23 +71,34 @@
                             <option value="travel">Travel</option>
                             <option value="weather">Weather</option>
                         </select>
-                        <div class="border-2 border-secondary w-fit rounded px-2 py-1 mx-auto h-fit">
+                        <div class="border-2 border-primary w-full rounded px-2 py-1 mx-auto h-fit flex items-center justify-between">
                             <input id="search" placeholder="Search a channel" class="border-0 outline-none text-gray-400 ">
-                            <i class="fas fa-search text-secondary"></i>
+                            <i class="fas fa-search text-primary"></i>
                         </div>
                     </div>
-
+                    <div class="border-2 border-primary w-fit rounded px-2 py-1 h-fit">
+                        Channels: <span id="num-channels">3566</span>
+                        
+                    </div>
+                  </div>
+                    
                 </div>
-                <!-- ======================= -->
                 <table class="w-full border border-gray-900" >
                     <tbody id="channels">
                         <tr class="border-b border-gray-900 px-1 chan-hover">
                             <td class="h-13.75"><img src="https://placehold.co/60x60.png?text=Mumbai" alt="" class="w-12.75 "></td><td class="pl-4">IN - MUMBAI NEWS HD</td>
                         </tr>
                     </tbody>
-                </table>
-               
+                    
+                </table>    
             </div>
+            <!-- ================= -->
+
+             <div id="menu-toggle" class="bg-[#0a002f] h-fit py-0.5 px-1.5 border-2 border-primary rounded mt-3.25 cursor-pointer hover:bg-[#eeeeee34] active:scale-110">
+                <i class="fas fa-angle-double-right"></i>
+             </div>
+        </div>
+            <!-- ======================================= Player -->
             <div class="bg-gray-950 px-4 py-7 rounded w-112.5">
                 <p class="text-2xl font-bold text-center mb-3">Channel Player <i class="fas fa-play-circle"></i></p>
                 <div class="player mx-auto border-2 border-gray-900 w-80 h-40 flex justify-center items-center">
@@ -124,7 +138,7 @@
 
                 </div>
             </div>
-        </div>
+        <!-- </div> -->
     </main>
 </body>
 </html>

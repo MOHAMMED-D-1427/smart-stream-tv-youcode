@@ -178,8 +178,59 @@
   }
 }
 @layer utilities {
+  .fixed {
+    position: fixed;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .-top-5 {
+    top: calc(var(--spacing) * -5);
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-0\.5 {
+    top: calc(var(--spacing) * 0.5);
+  }
+  .top-1 {
+    top: var(--spacing);
+  }
+  .top-2 {
+    top: calc(var(--spacing) * 2);
+  }
+  .top-5 {
+    top: calc(var(--spacing) * 5);
+  }
+  .top-25 {
+    top: calc(var(--spacing) * 25);
+  }
+  .-left-116 {
+    left: calc(var(--spacing) * -116);
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-\[-464px\] {
+    left: -464px;
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .order-2 {
+    order: 2;
+  }
+  .m-3 {
+    margin: calc(var(--spacing) * 3);
+  }
   .mx-auto {
     margin-inline: auto;
+  }
+  .my-1 {
+    margin-block: var(--spacing);
+  }
+  .my-1\.5 {
+    margin-block: calc(var(--spacing) * 1.5);
   }
   .my-3 {
     margin-block: calc(var(--spacing) * 3);
@@ -198,6 +249,27 @@
   }
   .mt-2\.5 {
     margin-top: calc(var(--spacing) * 2.5);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-3\.25 {
+    margin-top: calc(var(--spacing) * 3.25);
+  }
+  .mt-\[13px\] {
+    margin-top: 13px;
+  }
+  .mr-0 {
+    margin-right: 0px;
+  }
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
   }
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
@@ -219,6 +291,9 @@
   }
   .h-40 {
     height: calc(var(--spacing) * 40);
+  }
+  .h-\[82vh\] {
+    height: 82vh;
   }
   .h-fit {
     height: fit-content;
@@ -256,9 +331,6 @@
   .w-112\.5 {
     width: calc(var(--spacing) * 112.5);
   }
-  .w-\[52px\] {
-    width: 52px;
-  }
   .w-fit {
     width: fit-content;
   }
@@ -273,6 +345,9 @@
     opacity: 0.7;
     cursor: pointer;
     transition: 0.3s;
+  }
+  .cursor-pointer {
+    cursor: pointer;
   }
   .resize {
     resize: both;
@@ -290,6 +365,9 @@
   .items-center {
     align-items: center;
   }
+  .justify-between {
+    justify-content: space-between;
+  }
   .justify-center {
     justify-content: center;
   }
@@ -301,6 +379,9 @@
   }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
+  }
+  .self-end {
+    align-self: flex-end;
   }
   .overflow-y-scroll {
     overflow-y: scroll;
@@ -327,14 +408,29 @@
   .border-gray-900 {
     border-color: var(--color-gray-900);
   }
+  .border-primary {
+    border-color: var(--color-primary);
+  }
   .border-secondary {
     border-color: var(--color-secondary);
+  }
+  .bg-\[\#0a002f\] {
+    background-color: #0a002f;
+  }
+  .bg-\[\#0b1633\] {
+    background-color: #0b1633;
+  }
+  .bg-\[\#030712\] {
+    background-color: #030712;
   }
   .bg-black {
     background-color: var(--color-black);
   }
   .bg-gray-950 {
     background-color: var(--color-gray-950);
+  }
+  .bg-primary {
+    background-color: var(--color-primary);
   }
   .bg-linear-to-r {
     --tw-gradient-position: to right;
@@ -359,8 +455,14 @@
   .p-2 {
     padding: calc(var(--spacing) * 2);
   }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
   .px-1 {
     padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
   }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
@@ -380,11 +482,23 @@
   .py-7 {
     padding-block: calc(var(--spacing) * 7);
   }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-2\.5 {
+    padding-top: calc(var(--spacing) * 2.5);
+  }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
   }
   .pb-2\.5 {
     padding-bottom: calc(var(--spacing) * 2.5);
+  }
+  .pb-7 {
+    padding-bottom: calc(var(--spacing) * 7);
+  }
+  .pl-2 {
+    padding-left: calc(var(--spacing) * 2);
   }
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
@@ -431,6 +545,9 @@
   .underline {
     text-decoration-line: underline;
   }
+  .box-shadow {
+    box-shadow: 0 0 5px var(--color-primary);
+  }
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
@@ -440,9 +557,46 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   .outline-none {
     --tw-outline-style: none;
     outline-style: none;
+  }
+  .active {
+    background: linear-gradient(45deg, black 34%, #2d00cf);
+  }
+  @media (hover: hover) {
+    .hover\:bg-\[\#eeee\]:hover {
+      background-color: #eeee;
+    }
+    .hover\:bg-\[\#eeeeee17\]:hover {
+      background-color: #eeeeee17;
+    }
+    .hover\:bg-\[\#eeeeee34\]:hover {
+      background-color: #eeeeee34;
+    }
+  }
+  .active\:scale-1:active {
+    --tw-scale-x: 1%;
+    --tw-scale-y: 1%;
+    --tw-scale-z: 1%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .active\:scale-110:active {
+    --tw-scale-x: 110%;
+    --tw-scale-y: 110%;
+    --tw-scale-z: 110%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .active\:scale-125:active {
+    --tw-scale-x: 125%;
+    --tw-scale-y: 125%;
+    --tw-scale-z: 125%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
   }
 }
 @property --tw-scrollbar-thumb {
@@ -511,6 +665,21 @@
   inherits: false;
   initial-value: solid;
 }
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -528,6 +697,9 @@
       --tw-gradient-to-position: 100%;
       --tw-font-weight: initial;
       --tw-outline-style: solid;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
     }
   }
 }
