@@ -2,7 +2,7 @@
 
 async function getCountries(){
     try{
-        const res = await fetch("https://iptv-org.github.io/api/countries.json")
+        const res = await fetch("../data/countries.json")
         if(!res) throw new Error("Error!")
         const data = await res.json()
         // console.log(data)

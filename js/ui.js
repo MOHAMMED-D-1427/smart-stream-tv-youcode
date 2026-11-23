@@ -1,19 +1,9 @@
 import { getChannels2, getCountries } from "../services/api.js";
 
+const $ = q => document.querySelector(q)
 
-const chansContainer = document.querySelector("#channels");
-const countriesContainer = document.querySelector("#countries");
-
-// {
-//     "id": "ZNSTV.bs", "name": "ZNS-TV", "country": "BS", "categories": [ "general" ],
-//     "description": "Provides a variety of different programming",
-//     "logo": "",
-//     "stream": "",
-//     "quality": "1080p",
-//     "streams": [
-//         {"quality": "1080p","url": ""}
-//     ]
-// }
+const chansContainer = $("#channels");
+const countriesContainer = $("#countries");
 
 async function showChannels(filtered = null){
     const data = filtered != null ? filtered : await getChannels2();
@@ -22,7 +12,7 @@ async function showChannels(filtered = null){
     chansContainer.innerHTML = data.map(ch =>
 
         `
-        <tr class="border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
+        <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
             <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png' " loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/></td><td class="pl-4 font-bold">${ch.name}</td>
         </tr>
         `
@@ -37,25 +27,122 @@ async function showChannels(filtered = null){
 
 async function showCountries(){
     const data = await getCountries();
-    data.forEach(c => {
-        countriesContainer.innerHTML += `
+    countriesContainer.innerHTML += data.map(c =>
+        `
         <option value="${c.code}">${c.flag} ${c.name}</option>
         `
-    })
-    // console.log(data) 
+    ).join("");
 }
 
-const toggle = document.querySelector("#menu-toggle")
-const sideMenu = document.querySelector("#side-menu")
+// =========================== Menu
+const toggle = $("#menu-toggle")
+const sideMenu = $("#side-menu")
 function showHideSideMenu(){
     toggle.addEventListener("click", (e)=>{
         toggle.firstElementChild.classList.toggle("fa-angles-left")
         toggle.firstElementChild.classList.toggle("fa-angles-right")
         sideMenu.classList.toggle("left-0")
         sideMenu.classList.toggle("-left-116")
+        sideMenu.classList.toggle("w-full")
+    })
+    // ================= Remove side menu by click on empty space
+    document.addEventListener("click", (e)=>{
+      if(!e.target.matches("#side-menu") && sideMenu.classList.contains("w-full")) return 
+
+        sideMenu.classList.add("-left-116")
+        sideMenu.classList.remove("left-0")
+        sideMenu.classList.remove("w-full")
+        toggle.firstElementChild.classList.remove("fa-angles-left")
+        toggle.firstElementChild.classList.add("fa-angles-right")
+
+    })
+}
+
+document.addEventListener("click", (e)=>{
+  if(e.target.closest(".channel")){
+    if(e.target.closest(".channel")){
+      const channels = document.querySelectorAll(".channel");
+      for(let ch of channels){
+          ch.classList.remove("active")
+      }
+      e.target.closest(".channel").classList.add("active");
+
+    }
+  }
+})
+
+
+// ===================================================== Display Stream
+const chName = $("#name");
+const chDesc = $("#description");
+const chCountry = $("#country");
+const chCategory = $("#category");
+const chQuality = $("#quality");
+const video = $("video")
+const streamState = $('#stream-state')
+
+let hls = null;
+
+function play(video, channel, index = 0) {
+  const stream = channel.streams[index];
+
+  if (!stream) {
+    // video.classList.add("hidden");
+    // streamState?.classList.remove("hidden");   // your "No Channel is live" message
+    return;
+  }
+
+  if (hls) { hls.destroy(); hls = null; }      // clean up the previous stream
+  const next = () => play(video, channel, index + 1);
+
+  if (Hls.isSupported()) {
+    hls = new Hls();
+    const timer = setTimeout(next, 10000);     // stream stalls without an error
+
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      clearTimeout(timer);
+      video.play().catch(() => {});
+    });
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (data.fatal) { clearTimeout(timer); next(); }
+    });
+
+    hls.loadSource(stream.url);
+    hls.attachMedia(video);
+  } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.onerror = next;                      // Safari / iOS
+    video.src = stream.url;
+    video.play().catch(() => {});
+  } else {
+    next();
+  }
+}
+
+async function playStream(){
+    const data = await getChannels2();
+    
+    document.addEventListener("click", (e)=> {
+        if(!e.target.closest(".channel")) return 
+    
+        const id = e.target.closest(".channel").dataset.id
+        const channel = data.find(ch => ch.id == id);
+        if (!channel) return;
+        const {name, categories, quality, description, country} = data?.find(ch => ch.id == id)
+    
+    
+        chName.textContent = name
+        chDesc.textContent = description
+        chCategory.textContent = categories[0] || "General"
+        chQuality.textContent = quality
+        chCountry.textContent = country
+        // video.src = stream
+        play(video, channel)
+        video.classList.remove("hidden")
+        streamState?.classList.add("hidden")
         
     })
 }
 
 
-export {showChannels, showCountries, showHideSideMenu}
+
+export {showChannels, showCountries, showHideSideMenu, playStream}
