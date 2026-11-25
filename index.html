@@ -102,15 +102,23 @@
             <!-- ########################################################### Player -->
 
             <div class="bg-gray-950 p-4 rounded w-fit m-3">
-                <div class="player w-140 h-87.5 border-2 border-gray-900 flex justify-center items-center">
-                    <span id="stream-state"><i class="fas fa-video-slash"></i> No Channel is live</span>
-                    <video src="" controls autoplay class="hidden w-139 h-full object-fill"></video>
+<!--               width: 840px;
+    height: 465px;
+-->
+                <div class="player w-140 h-87.5 
+                min-[900px]:w-167.5 min-[900px]:h-90.25 
+                min-[1081px]:w-210 min-[1081px]:h-116.25 
+                min-[1420px]:w-255 min-[1420px]:h-150 
+                min-[1620px]:w-345 min-[1620px]:h-191.25
+                border-2 border-gray-900 flex justify-center items-center">
+                    <span id="stream-state" class="min-[1220px]:text-[23px]"><i class="fas fa-video-slash"></i> No Channel is live</span>
+                    <video src="" controls autoplay class="hidden w-full h-full object-fill"></video>
                 </div>
 
                 <div id="channel-info" class="mt-2 ml-1">
-                    <div id="name" class="text-[20px] font-bold">ACTV</div>
-                    <div id="description" class="font-bold text-gray-400 w-130.25">Programming specific to the operation of government</div>
-                    <div class="text-[12px] mt-2">
+                    <div id="name" class="text-[20px] font-bold min-[1220px]:text-[26px]">ACTV</div>
+                    <div id="description" class="font-bold text-gray-400 w-130.25 min-[1220px]:text-[20px]">Programming specific to the operation of government</div>
+                    <div class="text-[12px] mt-2 min-[1220px]:text-[20px]">
                         <span id="country" class="border-2 border-primary px-1.5 rounded-[30px] text-primary ">US</span>
                         <span id="category" class="border-2 border-gray-500 px-1.5 rounded-[30px] text-gray-500 ">Documentary</span>
                         <span id="quality" class="border-2 border-green-700 px-1.5 rounded-[30px] text-green-700 ">1080p</span>

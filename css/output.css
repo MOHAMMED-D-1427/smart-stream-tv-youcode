@@ -8,17 +8,10 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-700: oklch(50.5% 0.213 27.518);
-    --color-red-800: oklch(44.4% 0.177 26.899);
-    --color-amber-300: oklch(87.9% 0.169 91.605);
-    --color-amber-600: oklch(66.6% 0.179 58.318);
-    --color-green-500: oklch(72.3% 0.219 149.579);
     --color-green-700: oklch(52.7% 0.154 150.069);
     --color-gray-300: oklch(87.2% 0.01 258.338);
     --color-gray-400: oklch(70.7% 0.022 261.325);
     --color-gray-500: oklch(55.1% 0.027 264.364);
-    --color-gray-600: oklch(44.6% 0.03 256.802);
-    --color-gray-700: oklch(37.3% 0.034 259.733);
     --color-gray-900: oklch(21% 0.034 264.665);
     --color-gray-950: oklch(13% 0.028 261.692);
     --color-black: #000;
@@ -26,8 +19,6 @@
     --spacing: 0.25rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
-    --text-2xl: 1.5rem;
-    --text-2xl--line-height: calc(2 / 1.5);
     --font-weight-bold: 700;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -282,9 +273,6 @@
   .w-130\.25 {
     width: calc(var(--spacing) * 130.25);
   }
-  .w-139 {
-    width: calc(var(--spacing) * 139);
-  }
   .w-140 {
     width: calc(var(--spacing) * 140);
   }
@@ -376,9 +364,6 @@
   }
   .bg-gray-950 {
     background-color: var(--color-gray-950);
-  }
-  .bg-red-700 {
-    background-color: var(--color-red-700);
   }
   .bg-linear-to-r {
     --tw-gradient-position: to right;
@@ -490,6 +475,49 @@
     --tw-scale-y: 110%;
     --tw-scale-z: 110%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  @media (width >= 900px) {
+    .min-\[900px\]\:h-90\.25 {
+      height: calc(var(--spacing) * 90.25);
+    }
+    .min-\[900px\]\:w-167\.5 {
+      width: calc(var(--spacing) * 167.5);
+    }
+  }
+  @media (width >= 1081px) {
+    .min-\[1081px\]\:h-116\.25 {
+      height: calc(var(--spacing) * 116.25);
+    }
+    .min-\[1081px\]\:w-210 {
+      width: calc(var(--spacing) * 210);
+    }
+  }
+  @media (width >= 1220px) {
+    .min-\[1220px\]\:text-\[20px\] {
+      font-size: 20px;
+    }
+    .min-\[1220px\]\:text-\[23px\] {
+      font-size: 23px;
+    }
+    .min-\[1220px\]\:text-\[26px\] {
+      font-size: 26px;
+    }
+  }
+  @media (width >= 1420px) {
+    .min-\[1420px\]\:h-150 {
+      height: calc(var(--spacing) * 150);
+    }
+    .min-\[1420px\]\:w-255 {
+      width: calc(var(--spacing) * 255);
+    }
+  }
+  @media (width >= 1620px) {
+    .min-\[1620px\]\:h-191\.25 {
+      height: calc(var(--spacing) * 191.25);
+    }
+    .min-\[1620px\]\:w-345 {
+      width: calc(var(--spacing) * 345);
+    }
   }
 }
 @property --tw-scrollbar-thumb {
