@@ -5,6 +5,8 @@ import { showChannels } from "./ui.js";
 const cat = document.querySelector("#categories")
 const country = document.querySelector("#countries")
 const search = document.querySelector("#search");
+const channelsNum = document.getElementById("num-channels")
+
 
 let filtered = await getChannels2();
 
@@ -14,6 +16,7 @@ function filterByCountry(channels){
         filtered = channels.filter(ch => 
             ch.country.includes(e.target.value.toUpperCase())
         )
+        channelsNum.textContent = filtered.length
         showChannels(filtered);
     })
 }
@@ -23,12 +26,14 @@ function filterByCategory(channels){
         if(e.target.value == "all"){
             filtered = channels;
             showChannels(channels);
+            channelsNum.textContent = channels.length
             return;
         }
 
         filtered = channels.filter(ch => 
             ch.categories.includes(e.target.value)
         )
+        channelsNum.textContent = filtered.length
         showChannels(filtered);
     })
 }
@@ -39,6 +44,7 @@ function searchChannels(){
         let searched = filtered.filter(ch =>
             ch.name.toUpperCase().includes(e.target.value.toUpperCase())
         )
+        channelsNum.textContent = searched.length
         showChannels(searched);
     })
 }

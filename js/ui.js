@@ -13,7 +13,8 @@ async function showChannels(filtered = null){
 
         `
         <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
-            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png' " loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/></td><td class="pl-4 font-bold">${ch.name}</td>
+            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
+            </td><td class="pl-4 font-bold">${ch.name} <span class="mr-2.5 float-right text-gray-500">${ch.country} - ${ch.quality}</span></td>
         </tr>
         `
     ).join("");

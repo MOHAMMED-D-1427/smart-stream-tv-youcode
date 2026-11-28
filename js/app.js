@@ -1,4 +1,4 @@
-import { getChannels2 } from "../services/api.js";
+import { buildChannels, getChannels2 } from "../services/api.js";
 import { filterChannels } from "./filter-search.js";
 import { playStream, showChannels, showCountries, showHideSideMenu } from "./ui.js";
 
@@ -13,3 +13,7 @@ showHideSideMenu()
 playStream()
 
 filterChannels()
+
+
+// ========
+buildChannels()

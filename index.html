@@ -15,6 +15,14 @@
     <title>Smart Stream TV</title>
 </head>
 <body class="bg-black text-gray-300">
+    <!-- ================== HTTP Errors ======================== -->
+    <span id="http-error" class="hidden items-center gap-1.5 font-bold  fixed z-20 top-0 right-0 m-3 text-[#ff0000f5] bg-[#150062] py-1 px-2 border-2 border-primary rounded">
+    </span>
+    <!-- ================== Loeading Icon ======================== -->
+     <div id="loading" class="backdrop-brightness-35 fixed top-0 hidden justify-center z-11 w-full h-full ">
+        <img src="assets/satellite.svg" class="w-16.75" alt="Loading">
+     </div>
+     <!-- ================================== -->
     <header class="w-full px-[4%] fixed bg-black top-0">
         <!-- <p class="text-primary font-bold">Smart Stream TV</p> -->
          <img src="assets/Smart Stream TV Logo.png" alt="Website logo" class="w-37.5">
@@ -44,33 +52,20 @@
                     <div class="flex gap-2.5">
                         <select name="category" id="categories" class="w-fit mb-3 p-1.5 rounded bg-black text-white outline-none">
                             <option value="all">All categories</option>
-                            <option value="animation">Animation</option>
                             <option value="auto">Auto</option>
                             <option value="business">Business</option>
-                            <option value="classic">Classic</option>
-                            <option value="comedy">Comedy</option>
                             <option value="cooking">Cooking</option>
                             <option value="culture">Culture</option>
                             <option value="documentary">Documentary</option>
                             <option value="education">Education</option>
-                            <option value="entertainment">Entertainment</option>
                             <option value="family">Family</option>
                             <option value="general">General</option>
                             <option value="kids">Kids</option>
-                            <option value="legislative">Legislative</option>
-                            <option value="lifestyle">Lifestyle</option>
-                            <option value="movies">Movies</option>
                             <option value="news">News</option>
                             <option value="outdoor">Outdoor</option>
-                            <option value="public">Public</option>
-                            <option value="relax">Relax</option>
                             <option value="religious">Religious</option>
                             <option value="science">Science</option>
-                            <option value="series">Series</option>
-                            <option value="shop">Shop</option>
-                            <option value="sports">Sports</option>
                             <option value="travel">Travel</option>
-                            <option value="weather">Weather</option>
                         </select>
                         <div class="border-2 border-primary w-full rounded px-2 py-1 mx-auto h-fit flex items-center justify-between">
                             <input id="search" placeholder="Search a channel" class="border-0 outline-none text-gray-400 ">
@@ -102,12 +97,10 @@
             <!-- ########################################################### Player -->
 
             <div class="bg-gray-950 p-4 rounded w-fit m-3">
-<!--               width: 840px;
-    height: 465px;
--->
+                
+                <!-- ===== -->
                 <div class="player w-140 h-87.5 
                 min-[900px]:w-167.5 min-[900px]:h-90.25 
-                min-[1081px]:w-210 min-[1081px]:h-116.25 
                 min-[1420px]:w-255 min-[1420px]:h-150 
                 min-[1620px]:w-345 min-[1620px]:h-191.25
                 border-2 border-gray-900 flex justify-center items-center">
