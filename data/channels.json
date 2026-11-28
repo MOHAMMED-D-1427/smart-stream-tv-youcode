@@ -53,42 +53,7 @@
             }
         ]
     },
-    {
-        "id": "AlmagdTVMiddleEast.us",
-        "name": "Almagd TV Middle East",
-        "country": "US",
-        "categories": [
-            "religious"
-        ],
-        "description": "Religious programming",
-        "logo": "https://i.imgur.com/3pUik3b.png",
-        "stream": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-        "quality": "1080p",
-        "streams": [
-            {
-                "quality": "1080p",
-                "url": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8"
-            }
-        ]
-    },
-    {
-        "id": "AlmagdTVNorthAmerica.us",
-        "name": "Almagd TV North America",
-        "country": "US",
-        "categories": [
-            "religious"
-        ],
-        "description": "Religious programming",
-        "logo": "https://i.imgur.com/3pUik3b.png",
-        "stream": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-        "quality": "1080p",
-        "streams": [
-            {
-                "quality": "1080p",
-                "url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8"
-            }
-        ]
-    },
+    
     {
         "id": "Alquran.iq",
         "name": "Alquran",

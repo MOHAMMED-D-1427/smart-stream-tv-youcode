@@ -81,6 +81,7 @@ const chCategory = $("#category");
 const chQuality = $("#quality");
 const video = $("video")
 const streamState = $('#stream-state')
+const altStreamLink = $("#alt-link")
 
 let hls = null;
 
@@ -128,6 +129,8 @@ async function playStream(){
         const id = e.target.closest(".channel").dataset.id
         const channel = data.find(ch => ch.id == id);
         if (!channel) return;
+        altStreamLink.href = channel.stream;
+        // console.log(altStreamLink)
         const {name, categories, quality, description, country} = data?.find(ch => ch.id == id)
     
     
