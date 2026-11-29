@@ -81,7 +81,6 @@ const chCategory = $("#category");
 const chQuality = $("#quality");
 const video = $("video")
 const streamState = $('#stream-state')
-const altStreamLink = $("#alt-link")
 
 let hls = null;
 
@@ -124,12 +123,25 @@ async function playStream(){
     const data = await getChannels2();
     
     document.addEventListener("click", (e)=> {
+        const note = $("#note")
+        const altStreamLink = $("#alt-link")
         if(!e.target.closest(".channel")) return 
-    
+        
         const id = e.target.closest(".channel").dataset.id
         const channel = data.find(ch => ch.id == id);
         if (!channel) return;
-        altStreamLink.href = channel.stream;
+        if(!note){
+          const noteEl = `<div id="note" class="my-2 border border-primary text-[13px] rounded px-2 py-1.5 max-[900px]:w-139.5 max-[641px]:w-110 max-[495px]:w-92.5">
+          <i class="fas fa-exclamation-circle text-purple-700 text-[17px]"></i>If the channel doesn't work, 
+          <span class="bg-primary font-bold rounded px-1.5 py-0.5 cursor-pointer hover:opacity-80 active:opacity-100">
+          <a id="alt-link" href="">click here</a></span> or use a VPN of the same country channel.(some channels are stopped)
+          </div>`
+          document.querySelector(".player").insertAdjacentHTML("beforebegin", noteEl)
+          const altStreamLink = $("#alt-link")
+          altStreamLink.href = channel.stream;
+        }else{
+          altStreamLink.href = channel.stream;
+        }
         // console.log(altStreamLink)
         const {name, categories, quality, description, country} = data?.find(ch => ch.id == id)
     
