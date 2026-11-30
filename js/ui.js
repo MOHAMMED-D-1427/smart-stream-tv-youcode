@@ -1,5 +1,7 @@
 import { getChannels2, getCountries } from "../services/api.js";
 
+let favorites = JSON.parse(localStorage.getItem("favorites")) || []
+
 const $ = q => document.querySelector(q)
 
 const chansContainer = $("#channels");
@@ -14,7 +16,9 @@ async function showChannels(filtered = null){
         `
         <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
             <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
-            </td><td class="pl-4 font-bold">${ch.name} <span class="mr-2.5 float-right text-gray-500">${ch.country} - ${ch.quality}</span></td>
+            </td><td class="pl-4 font-bold relative"><div class="flex flex-col"><span>${ch.name}</span> <span class="mr-2.5  text-gray-500 text-[12px]">${ch.country} - ${ch.quality}</span></div>
+             <span class="favorite-star absolute right-0.75 bottom-1.25 hover:scale-120 "><i class=" ${favorites.some(f => f.id == ch.id) ? "fas fa-star favorite":"far fa-star not-favorite"} "></i></span>
+            </td>
         </tr>
         `
     ).join("");
@@ -70,6 +74,46 @@ document.addEventListener("click", (e)=>{
 
     }
   }
+})
+
+// ========================== Add to Favorite
+const data = await getChannels2();
+
+addEventListener("click", (e)=>{
+  let star = e.target.closest(".favorite-star");
+  if(!star) return ;
+
+  
+  const id = star.closest("tr").dataset.id;
+  
+  if(!star.querySelector(".favorite")){
+    star.innerHTML = '<i class="fas fa-star favorite"></i>'
+    const channel = data.find(ch => ch.id == id);
+
+    favorites = [...favorites, channel];
+    localStorage.setItem("favorites", JSON.stringify(favorites))
+  }else{
+    star.innerHTML = '<i class="far fa-star not-favorite"></i>'
+    favorites = favorites.filter(ch => ch.id != id)
+    localStorage.setItem("favorites", JSON.stringify(favorites))
+    showChannels(favorites);
+
+  }
+})
+
+// ========================== Show Favorite
+addEventListener("click", (e)=>{
+  let fav = e.target.closest("#favorites");
+  if(!fav) return ;
+
+  fav.classList.remove("bg-amber-700");
+  fav.classList.add("border-2","border-amber-700", "bg-[#ffa70024]");
+
+  showChannels(favorites);
+  
+  // const id = star.closest("tr").dataset.id;
+  
+  
 })
 
 

@@ -32,7 +32,8 @@
     <main class="mb-10 mt-23 flex justify-end">
         
         <!-- ########################################################### Side Menu -->
-        <div id="side-menu" class="fixed -left-116 top-25 flex transition-all">
+         <!-- -left-116 -->
+        <div id="side-menu" class="fixed left-0 top-25 flex transition-all">
             <!-- ==> Active: bg-linear-to-r from-15%-black to-primary -->
             <div  class="text-sm h-[82vh] bg-gray-950 box-shadow w-112.5 m-3 mr-1 border-2 border-primary pl-2 pb-7 rounded overflow-y-scroll scrollbar-thumb-primary scrollbar-thin">
                 
@@ -72,9 +73,14 @@
                             <i class="fas fa-search text-primary"></i>
                         </div>
                     </div>
-                    <div class="border-2 border-primary w-fit rounded px-2 py-1 h-fit">
-                        Channels: <span id="num-channels">3566</span>
-                        
+                    <div class="flex gap-2 items-center">
+
+                        <div class="border-2 border-primary w-fit rounded px-2 py-1 h-fit">
+                            Channels: <span id="num-channels">3566</span>
+                        </div>
+                        <div id="favorites" class="bg-amber-700 font-bold w-fit rounded p-1.25 h-fit cursor-pointer hover:opacity-80">
+                            Favorites <i class="fas fa-star "></i>
+                        </div>
                     </div>
                   </div>
                     
@@ -95,15 +101,9 @@
              </div>
         </div>
             <!-- ########################################################### Player -->
-<!-- width: 440px;
-    height: 240px; -->
+
             <div class="bg-gray-950 p-4 rounded w-fit m-3 max-[800px]:mx-auto ">
-                <!-- <div id="note" class="my-2 border border-primary rounded px-2 py-1.5 max-[900px]:w-139.5 max-[641px]:w-110 max-[495px]:w-92.5">
-                    <i class="fas fa-exclamation-circle text-purple-700 text-[17px]"></i>If the channel doesn't work, 
-                    <span class="bg-primary font-bold rounded px-1.5 py-0.5 cursor-pointer hover:opacity-80 active:opacity-100">
-                        <a id="alt-link" href="">click here</a></span> or use a VPN of the same country channel.
-                </div> -->
-                <!-- ===== -->
+               
                 <div class="player w-140 h-87.5 
                 max-[495px]:w-92.5
                 max-[641px]:w-110 max-[641px]:h-60
@@ -116,9 +116,9 @@
                 </div>
 
                 <div id="channel-info" class="mt-2 ml-1">
-                    <div id="name" class="text-[20px] font-bold min-[1220px]:text-[26px]">ACTV</div>
+                    <div id="name" class="text-[20px] font-bold min-[1220px]:text-[30px]">ACTV</div>
                     <div id="description" class="font-bold text-gray-400 w-130.25 max-[641px]:w-110 max-[495px]:w-92.5 min-[1220px]:text-[20px]">Programming specific to the operation of government</div>
-                    <div class="text-[12px] mt-2 min-[1220px]:text-[20px]">
+                    <div class="text-[12px] mt-2 ">
                         <span id="country" class="border-2 border-primary px-1.5 rounded-[30px] text-primary ">US</span>
                         <span id="category" class="border-2 border-gray-500 px-1.5 rounded-[30px] text-gray-500 ">Documentary</span>
                         <span id="quality" class="border-2 border-green-700 px-1.5 rounded-[30px] text-green-700 ">1080p</span>
