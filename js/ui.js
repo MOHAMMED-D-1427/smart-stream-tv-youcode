@@ -18,7 +18,7 @@ async function showChannels(filtered = null){
 
         `
         <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
-            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
+            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
             </td><td class="pl-4 font-bold relative"><div class="flex flex-col"><span>${ch.name}</span> <span class="mr-2.5  text-gray-500 text-[12px]">${ch.country} - ${ch.quality}</span></div>
              <span class="favorite-star absolute right-0.75 bottom-1.25 hover:scale-120 "><i class=" ${favorites.some(f => f.id == ch.id) ? "fas fa-star favorite":"far fa-star not-favorite"} "></i></span>
             </td>
@@ -40,7 +40,7 @@ function showMoviesChannels(filtered){
 
         `
         <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
-            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
+            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
             </td><td class="pl-4 font-bold relative"><div class="flex flex-col"><span>${ch.name}</span> <span class="mr-2.5  text-gray-500 text-[12px]">${ch.country} - ${ch.quality}</span></div>
              <span class="favorite-star absolute right-0.75 bottom-1.25 hover:scale-120 "><i class=" ${favorites.some(f => f.id == ch.id) ? "fas fa-star favorite":"far fa-star not-favorite"} "></i></span>
             </td>
@@ -62,7 +62,7 @@ function showFavoritesChannels(data){
 
         `
         <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
-            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
+            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
             </td><td class="pl-4 font-bold relative"><div class="flex flex-col"><span>${ch.name}</span> <span class="mr-2.5  text-gray-500 text-[12px]">${ch.country} - ${ch.quality}</span></div>
              <span class="favorite-star absolute right-0.75 bottom-1.25 hover:scale-120 "><i class=" ${favorites.some(f => f.id == ch.id) ? "fas fa-star favorite":"far fa-star not-favorite"} "></i></span>
             </td>
