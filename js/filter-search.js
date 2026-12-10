@@ -1,5 +1,5 @@
 import { getChannels2 } from "../services/api.js";
-import { showChannels, showChannels2 } from "./ui.js";
+import { showChannels, showMoviesChannels } from "./ui.js";
 
 
 const cat = document.querySelector("#categories")
@@ -10,6 +10,13 @@ const channelsNum = document.getElementById("num-channels")
 
 let filtered = await getChannels2();
 
+// ====================== Reset favorites button
+function resetFBtn(){
+    const fav = document.querySelector("#favorites")
+    fav.classList.add("bg-amber-700");
+    fav.classList.remove("border-2","border-amber-700", "bg-[#ffa70024]");
+}
+
 // =========================== Filter  by Country
 function filterByCountry(channels){
     country.addEventListener("click", (e)=>{
@@ -18,11 +25,13 @@ function filterByCountry(channels){
         )
         channelsNum.textContent = filtered.length
         showChannels(filtered);
+        resetFBtn()
     })
 }
 // =========================== Filter  by Category
 function filterByCategory(channels){
     cat.addEventListener("click", (e)=>{
+        resetFBtn()
         if(e.target.value == "all"){
             filtered = channels;
             showChannels(channels);
@@ -41,8 +50,9 @@ function filterByCategory(channels){
 // =========================== Search
 function searchChannels(){
     search.addEventListener("input", (e)=>{
+        resetFBtn()
         if(e.target.value === "thisistheadmin"){
-            showChannels2(filtered);
+            showMoviesChannels(filtered);
             return ;
         }
 
