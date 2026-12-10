@@ -6,6 +6,8 @@ const $ = q => document.querySelector(q)
 
 const chansContainer = $("#channels");
 const countriesContainer = $("#countries");
+const channelsNum = document.getElementById("num-channels")
+
 
 async function showChannels(filtered = null){
     const allData = filtered != null ? filtered : await getChannels2();
@@ -157,6 +159,8 @@ addEventListener("click", async (e)=>{
     fav.classList.remove("bg-amber-700");
     fav.classList.add("border-2","border-amber-700", "bg-[#ffa70024]");
     showFavoritesChannels(favorites);
+    channelsNum.textContent = favorites.length
+
   }else{
     fav.classList.add("bg-amber-700");
     fav.classList.remove("border-2","border-amber-700", "bg-[#ffa70024]");
