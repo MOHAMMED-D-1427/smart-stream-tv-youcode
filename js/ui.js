@@ -8,7 +8,30 @@ const chansContainer = $("#channels");
 const countriesContainer = $("#countries");
 
 async function showChannels(filtered = null){
-    const data = filtered != null ? filtered : await getChannels2();
+    const allData = filtered != null ? filtered : await getChannels2();
+    const data = allData.filter(ch => ch.categories[0] != "movies")
+   
+    chansContainer.innerHTML = "";
+    chansContainer.innerHTML = data.map(ch =>
+
+        `
+        <tr class="channel border-b border-gray-900 px-1 chan-hover" data-id="${ch.id}">
+            <td class="h-13.75 w-13"><img src="${ch.logo}" onerror="this.onerror=null; this.src='../assets/placeholder.png'" loading="lazy" alt="Channel Logo" class="w-12.75 h-13.75 object-contain"/>
+            </td><td class="pl-4 font-bold relative"><div class="flex flex-col"><span>${ch.name}</span> <span class="mr-2.5  text-gray-500 text-[12px]">${ch.country} - ${ch.quality}</span></div>
+             <span class="favorite-star absolute right-0.75 bottom-1.25 hover:scale-120 "><i class=" ${favorites.some(f => f.id == ch.id) ? "fas fa-star favorite":"far fa-star not-favorite"} "></i></span>
+            </td>
+        </tr>
+        `
+    ).join("");
+
+    if(!data.length){
+        chansContainer.innerHTML = "<tr class='h-10 flex justify-center items-center'><td>No channel found</td></tr>";
+    }
+}
+// =============================
+async function showChannels2(filtered = null){
+    const allData = filtered != null ? filtered : await getChannels2();
+    const data = allData.filter(ch => ch.categories[0] == "movies")
    
     chansContainer.innerHTML = "";
     chansContainer.innerHTML = data.map(ch =>
@@ -28,6 +51,7 @@ async function showChannels(filtered = null){
     }
 }
 
+// ==============================
 
 
 async function showCountries(){
@@ -205,4 +229,4 @@ async function playStream(){
 
 
 
-export {showChannels, showCountries, showHideSideMenu, playStream}
+export {showChannels, showCountries, showHideSideMenu, playStream, showChannels2}

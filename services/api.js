@@ -36,9 +36,8 @@ async function getChannels2(){ // 7654 channels!
             errMsg.classList.add("flex")
             setTimeout(()=>{
                 errMsg.classList.add("hidden");
-                errMsg.classList.remove("flex")
-
-            }, 10000)
+                errMsg.classList.remove("flex");
+            }, 10000);
         }
         if(res.status == 404){
             errMsg.innerHTML = `<i class="fas fa-exclamation-triangle text-[#ff0000f5]"></i> Channels are not available currently. You can come back after 24 hours`;
@@ -57,6 +56,8 @@ async function getChannels2(){ // 7654 channels!
       
         // ============================
         channelsNum.textContent = channels.length
+        // const filtered = channels.filter(ch => ch.categories[0] != "movies")
+        // console.log(filtered.length)
         return channels
         // return channels.slice(400, 700)
     
