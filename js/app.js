@@ -1,20 +1,19 @@
-import { getChannels } from "../services/api.js";
-import { filterChannels } from "./filter.js";
-import { searchChannels } from "./search.js";
-import { showChannelInfo, showChannels, someClickEvents } from "./ui.js";
+import { buildChannels, getChannels2 } from "../services/api.js";
+import { filterChannels } from "./filter-search.js";
+import { playStream, showChannels, showCountries, showHideSideMenu } from "./ui.js";
 
-// const channels = await getChannels();
 
-// console.log(channels)
 
-getChannels();
 
-// showChannels(await getChannels());
+getChannels2()
 
-searchChannels();
+showCountries()
+showChannels()
+showHideSideMenu()
+playStream()
 
-filterChannels();
+filterChannels()
 
-showChannelInfo(await getChannels());
 
-someClickEvents();
+// ========
+// buildChannels()

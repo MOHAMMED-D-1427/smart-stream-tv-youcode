@@ -3,121 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
 
     <link rel="stylesheet" href="css/output.css">
     <link rel="shortcut icon" href="assets/icon.png" type="image/x-icon">
     <script src="https://kit.fontawesome.com/a034b0a078.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17"></script>
 
     <script type="module" src="./js/app.js" defer></script>
 
     <title>Smart Stream TV</title>
 </head>
-<body class="bg-black text-gray-300 relative">
-    <!-- ================== HTTP Errors -->
-    <span id="http-error" class="hidden items-center gap-1.5 font-bold  fixed z-20 top-0 right-0 m-3 text-[#ff0000f5] bg-[#3700ff24] py-1 px-2 border-2 border-primary rounded">
+<body class="bg-black text-gray-300">
+    <!-- ================== HTTP Errors ======================== -->
+    <span id="http-error" class="hidden items-center gap-1.5 font-bold  fixed z-20 top-0 right-0 m-3 text-[#ff0000f5] bg-[#150062] py-1 px-2 border-2 border-primary rounded">
     </span>
-    <!-- ================== Loeading Icon -->
+    <!-- ================== Loeading Icon ======================== -->
      <div id="loading" class="backdrop-brightness-35 fixed top-0 hidden justify-center z-11 w-full h-full ">
         <img src="assets/satellite.svg" class="w-16.75" alt="Loading">
      </div>
-
-
-    <header class="px-[3%] mx-auto fixed top-0 w-full bg-black flex justify-between items-center">
+     <!-- ================================== -->
+    <header class="w-full px-[4%] fixed bg-black top-0">
+        <!-- <p class="text-primary font-bold">Smart Stream TV</p> -->
          <img src="assets/Smart Stream TV Logo.png" alt="Website logo" class="w-37.5">
-        <span id="side-bar-btn" class="border-2 border-primary rounded px-2 py-1 cursor-pointer hover:bg-primary font-bold active:opacity-80">Search</span>
 
     </header>
 
-
-    <main class="my-10 mt-30">
+    <main class="mb-10 mt-23 flex justify-end">
         
-        <!-- ==================== Channels & TV Player -->
-         <!-- max-[920px]:flex-col-reverse -->
-         <div class="flex justify-center gap-5 ">
-
-                <div id="side-bar"  class="text-sm bg-gray-950 w-fit px-4 pb-7 fixed left-0 top-25 rounded h-screen overflow-y-scroll scrollbar-thumb-primary scrollbar-thin transition-all">
-                    <div class="s-f-container sticky top-0 z-10 pt-2.5 bg-gray-950">
-                    <!-- ==================== Search -->
-                    <div class="border-2  border-secondary flex items-center w-full rounded px-2 py-0.5 my-3.5 mx-auto">
-                        
-                        <input id="search" placeholder="Search a channel" class="border-0 outline-none text-gray-400 w-full p-1">
-                        <i class="fas fa-search text-secondary text-[20px]"></i>
-                        
-                    </div>
-                    <!-- ==================== Filter -->
-                    
-                    <select class="w-92.5 mb-3 p-1.5 rounded bg-black text-white outline-none" id="categories">
-                        <option value="">All categories</option>
-                        <option value="DOCUMENTARY">DOCUMENTARY</option>
-                        <option value="RELIGION">RELIGION</option>
-                        <option value="NEWS">NEWS</option>
-                        <option value="CULTURE">CULTURE</option>
-                        <option value="KIDS">KIDS</option>
-                        <option value="ENTERTAINMENT">ENTERTAINMENT</option>
-                        <option value="CINEMA">CINEMA</option>
-                        <option value="SPORT">SPORT</option>
-                    </select>
-                </div>
+        <!-- ########################################################### Side Menu -->
+         <!-- -left-116 -->
+        <div id="side-menu" class="fixed left-0 top-25 flex transition-all">
+            <!-- ==> Active: bg-linear-to-r from-15%-black to-primary -->
+            <div  class="text-sm h-[82vh] bg-gray-950 box-shadow w-112.5 m-3 mr-1 border-2 border-primary pl-2 pb-7 rounded overflow-y-scroll scrollbar-thumb-primary scrollbar-thin">
                 
-                <table class="w-92.5 border border-gray-900 " >
+                <!-- <input id="search-country" class="border-2 border-secondary w-fit rounded px-2 py-0.5 my-3.5" > -->
+
+             <div class="s-f-container sticky top-0.5 z-10 p-2.5 rounded  bg-[#0a002f]  border-2 border-primary mb-1.5">
+
+                 <!-- ======================= -->
+                 <div class="feltring flex flex-col">
+
+                     <select id="countries" class="mb-3 p-1.5 rounded bg-black text-white outline-none ">
+                        <option value="">All countries</option>
+                        <option value="">🇲🇦 Morocco</option>
+                        
+                    </select>
+                    <!-- ==================== Search & Categories -->
+                    <div class="flex gap-2.5">
+                        <select name="category" id="categories" class="w-fit mb-3 p-1.5 rounded bg-black text-white outline-none">
+                            <option value="all">All categories</option>
+                            <option value="auto">Auto</option>
+                            <option value="business">Business</option>
+                            <option value="cooking">Cooking</option>
+                            <option value="culture">Culture</option>
+                            <option value="documentary">Documentary</option>
+                            <option value="education">Education</option>
+                            <option value="family">Family</option>
+                            <option value="general">General</option>
+                            <option value="kids">Kids</option>
+                            <option value="news">News</option>
+                            <option value="outdoor">Outdoor</option>
+                            <option value="religious">Religious</option>
+                            <option value="science">Science</option>
+                            <option value="travel">Travel</option>
+                        </select>
+                        <div class="border-2 border-primary w-full rounded px-2 py-1 mx-auto h-fit flex items-center justify-between">
+                            <input id="search" placeholder="Search a channel" class="border-0 outline-none text-gray-400 ">
+                            <i class="fas fa-search text-primary"></i>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 items-center">
+
+                        <div class="border-2 border-primary w-fit rounded px-2 py-1 h-fit">
+                            Channels: <span id="num-channels">3566</span>
+                        </div>
+                        <div id="favorites" class="bg-amber-700 font-bold w-fit rounded p-1.25 h-fit cursor-pointer hover:opacity-80">
+                            Favorites <i class="fas fa-star "></i>
+                        </div>
+                    </div>
+                  </div>
+                    
+                </div>
+                <table class="w-full border border-gray-900" >
                     <tbody id="channels">
                         <tr class="border-b border-gray-900 px-1 chan-hover">
-                            <td>&nbsp; 1127</td><td><img src="https://placehold.co/60x60.png?text=Mumbai" alt="Channel Logo" class="w-12.75"></td><td>IN - MUMBAI NEWS HD</td>
+                            <td class="h-13.75"><img src="https://placehold.co/60x60.png?text=Mumbai" alt="" class="w-12.75 "></td><td class="pl-4">IN - MUMBAI NEWS HD</td>
                         </tr>
                     </tbody>
-                </table>
+                    
+                </table>    
             </div>
-               
-            <!-- =================================== Channel Info ================ -->
-                 <!-- display: flex; -->
-    <!-- justify-content: space-between; -->
-    <!-- width: stretch; -->
-    <!-- margin: 0 3%; -->
-            <div class="bg-gray-950 px-4 py-7 rounded w-112.5 h-fit  ">
-                <div>
+            <!-- ================= -->
 
-                    <p class="text-2xl font-bold text-center mb-3">Channel Player <i class="fas fa-play-circle"></i></p>
-                    <div id="player" class="mx-auto border-2 border-gray-900 w-100 h-70 flex justify-center items-center">
-                        <span id="empty-player"><i class="fas fa-video-slash"></i> No Channel is live</span>
-                        <video class="hidden border border-primary rounded  w-100 h-full" controls src="" ></video>
-                    </div>
-                </div>
-
-
-                <hr class="text-gray-900 my-9">
-
-                <div id="chan-info">
-                    <p class="text-[20px] font-bold pb-2.5">Channel Info</p>
-
-                    <div class="border border-secondary rounded">
-
-                        <table class="w-full">
-                            <tbody>
-                                <tr>
-                                    <td class="p-2">Name</td><td id="name" class="text-gray-700">XXXXXXXXXXXX</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2">Program</td><td id="program" class="text-gray-700">XXXXXXXXXXXX</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2">Number</td><td id="number" class="text-gray-700">XXXXXXXXXXXX</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2">Country</td><td id="country" class="text-gray-700">XXXXXXXXXXXX</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2">Start time</td><td id="s-time" class="text-gray-700">XXXXXXXXXXXX</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-2">Start end</td><td id="e-time" class="text-gray-700">XXXXXXXXXXXX</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                </div>
-            </div>
+             <div id="menu-toggle" class="bg-[#0a002f] h-fit py-0.5 px-1.5 border-2 border-primary rounded mt-3.25 cursor-pointer hover:bg-[#eeeeee34] active:scale-110">
+                <i class="fas fa-angle-double-right"></i>
+             </div>
         </div>
+            <!-- ########################################################### Player -->
+
+            <div class="bg-gray-950 p-4 rounded w-min m-3 max-[800px]:mx-auto ">
+               
+                <div class="player w-140 h-87.5 
+                max-[495px]:w-92.5
+                max-[641px]:w-110 max-[641px]:h-60
+                min-[900px]:w-167.5 min-[900px]:h-90.25 
+                min-[1420px]:w-255 min-[1420px]:h-150 
+                min-[1620px]:w-345 min-[1620px]:h-191.25
+                border-2 border-gray-900 flex justify-center items-center">
+                    <span id="stream-state" class="min-[1220px]:text-[23px]"><i class="fas fa-video-slash"></i> No Channel is live</span>
+                    <video src="" controls autoplay class="hidden w-full h-full object-fill"></video>
+                </div>
+
+                <div id="channel-info" class="mt-2 ml-1">
+                    <div id="name" class="text-[20px] font-bold min-[1220px]:text-[30px]">ACTV</div>
+                    <div id="description" class="font-bold text-gray-400 w-130.25 max-[641px]:w-110 max-[495px]:w-92.5 min-[1220px]:text-[24px]">Programming specific to the operation of government</div>
+                    <div class="text-[12px] mt-2 min-[1220px]:text-[20px]">
+                        <span id="country" class="border-2 border-primary px-1.5 rounded-[30px] text-primary ">US</span>
+                        <span id="category" class="border-2 border-gray-500 px-1.5 rounded-[30px] text-gray-500 ">Documentary</span>
+                        <span id="quality" class="border-2 border-green-700 px-1.5 rounded-[30px] text-green-700 ">1080p</span>
+                    </div>
+                </div>
+            </div>
+        <!-- </div> -->
     </main>
 </body>
 </html>
