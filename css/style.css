@@ -15,6 +15,23 @@
 }
 
 @utility active{
-        /* bg-linear-to-r from-15%-black to-primary */
     background: linear-gradient(45deg, black 34%, #2d00cf)
+}
+
+@utility not-favorite{
+    &:hover{
+        color: #d08700;
+    }
+}
+
+
+@utility favorite{
+    color: #d08700;
+    &:hover{
+        color: #ffffbbbd;
+    }
+} 
+
+@utility box-shadow{
+    box-shadow: 0 0 5px var(--color-primary);
 }
