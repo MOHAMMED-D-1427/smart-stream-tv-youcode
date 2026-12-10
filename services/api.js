@@ -4,7 +4,7 @@ async function getCountries(){
 const countries = [ "ID", "OM", "US", "IQ", "SA", "CA", "BH", "KE", "TR", "UK", "AF", "EG", "RU", "BD", "PK", "TZ", "MV", "ET", "AE", "QA", "FR", "SD", "PS", "DZ", "JO", "LB", "LY", "YE", "TN", "SY", "KW", "MA", "MR", "SO"]
 
     try{
-        const res = await fetch("../data/countries.json")
+        const res = await fetch("data/countries.json")
         if(!res) throw new Error("Error!")
         const data = await res.json()
         // console.log(data)
@@ -28,8 +28,7 @@ async function getChannels2(){ // 7654 channels!
      try{
         loading.classList.remove("hidden")
         loading.classList.add("flex")
-        const res = await fetch("../data/channels.json");
-        // const res = await fetch("https://mohammed-d-1427.github.io/api-channels/channels.json");
+        const res = await fetch("data/channels.json");
         if(res.status >= 500){
             errMsg.innerHTML = `<span><i class="fas fa-exclamation-triangle text-[#ff0000f5]"></i> Something went wrong on our end. Please try again </span><i class="fa-solid fa-rotate-right bg-[#ff000052] p-1.5 border-2 border-red-700 rounded cursor-pointer hover:opacity-85"></i>`;
             errMsg.classList.remove("hidden")
